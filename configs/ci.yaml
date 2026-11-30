@@ -1,0 +1,15 @@
+# Intentionally fails on the bundled candidate to demonstrate a CI regression gate.
+k: 2
+answer_match: contains
+token_f1_threshold: 0.65
+retrieval_recall_threshold: 1.0
+lexical_grounding_threshold: 0.5
+enforce_faithfulness: false
+gates:
+  min_metrics:
+    pass_rate: 0.75
+    recall_at_k: 0.85
+  max_metric_drops:
+    recall_at_k: 0.0
+    answer_accuracy: 0.0
+  max_new_failures: 0

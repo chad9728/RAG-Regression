@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.venv/
+venv/
+
+# Tools and OS
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Local secrets and private inputs
+.env
+.env.*
+*.local.yaml
+*.local.jsonl
+
+# Generated ad-hoc output (bundled examples/reports are intentionally tracked)
+.ragreg/

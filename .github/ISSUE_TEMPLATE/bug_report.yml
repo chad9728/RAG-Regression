@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible metric, diagnosis, report, or CLI problem
+labels: [bug]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include commands and a synthetic/anonymized sample + trace. Never attach private data or credentials.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: RAG-Regression and Python versions
+    validations:
+      required: true

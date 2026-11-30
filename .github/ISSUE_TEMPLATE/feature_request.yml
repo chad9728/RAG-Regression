@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose an adapter, check, gate, or report improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Which regression cannot you currently detect or diagnose?
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Proposed input/output contract
+      description: Include a small synthetic example and expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproducibility and tests
+      description: Explain model/prompt/version metadata, deterministic behavior, and fixture tests where applicable.

@@ -1,0 +1,8 @@
+# Deterministic demo configuration. No network model or random seed is involved.
+k: 2
+answer_match: contains
+token_f1_threshold: 0.65
+retrieval_recall_threshold: 1.0
+lexical_grounding_threshold: 0.5
+enforce_faithfulness: false
+gates: {}
