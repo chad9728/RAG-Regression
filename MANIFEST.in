@@ -1,7 +1,7 @@
 include README.md README.zh-CN.md LICENSE CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md ROADMAP.md SECURITY.md Makefile
 recursive-include src *.py
 recursive-include tests *.py
-recursive-include docs *.md
+recursive-include docs *.md *.png
 recursive-include configs *.yaml
 recursive-include evals *.jsonl *.md DATA_LICENSE
 recursive-include examples *.py *.sh *.jsonl *.json *.html

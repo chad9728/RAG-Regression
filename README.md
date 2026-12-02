@@ -1,10 +1,33 @@
-# RAG-Regression
+<div align="center">
+  <img src="docs/assets/rag-regression-banner.png" alt="RAG-Regression: capture traces, compare versions, and decide releases" width="100%">
+  <br>
+  <h3>Ship RAG improvements without losing the cases that used to work.</h3>
+  <p><strong>Version diffs → failure localization → CI gates</strong></p>
+  <p>
+    <a href="https://github.com/chad9728/RAG-Regression/actions/workflows/ci.yml"><img src="https://github.com/chad9728/RAG-Regression/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+    <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981" alt="MIT license"></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.1.0-8b5cf6" alt="Version 0.1.0"></a>
+  </p>
+  <p>
+    <a href="#quick-start">Quick start</a> ·
+    <a href="examples/reports/comparison/report.html">HTML comparison</a> ·
+    <a href="docs/evaluation.md">Evaluation guide</a>
+  </p>
+  <p><strong>English</strong> · <a href="README.zh-CN.md"><strong>简体中文</strong></a></p>
+</div>
 
-**English** · [中文](README.zh-CN.md)
-
-**Version: v0.1.0**
+> **中文用户：完整中文版已经提供。** RAG-Regression 用于发现 RAG 版本退化、定位失败阶段并阻断 CI 发布。请阅读[中文版 README](README.zh-CN.md)。
 
 RAG-Regression aligns per-sample traces from two RAG versions on the same dataset to answer three questions: **which cases regressed, where the failures originated, and whether CI should block the change**. It produces auditable JSON/HTML reports and meaningful process exit codes.
+
+## A release gate, not another leaderboard
+
+| 🔎 Compare releases | 🧭 Locate failures | 🚦 Gate CI |
+|---|---|---|
+| Align baseline and candidate traces by `sample_id` | Separate retrieval, reranking, generation, citation, refusal, and format failures | Turn absolute thresholds and new regressions into exit codes |
+| **📊 Slice results** | **🧾 Audit evidence** | **🔌 Integrate anywhere** |
+| Break down question type, document, difficulty, and tags | Keep inputs, checks, transitions, provenance, and standalone HTML reports | Use the CLI, Python API, callback adapter, or generic HTTP adapter |
 
 It is a version-diff, failure-localization, and CI-gate tool—**not a metrics catalogue or a RAG chat/orchestration framework**. Deterministic rules control pass/fail decisions. Human reviews and user-supplied LLM judges are attached for audit; they never override those rules.
 
@@ -40,6 +63,24 @@ Open the self-contained HTML reports directly:
 - [Baseline HTML](examples/reports/baseline/report.html)
 - [Candidate HTML](examples/reports/candidate/report.html)
 - [Comparison HTML](examples/reports/comparison/report.html) · [Comparison JSON](examples/reports/comparison/comparison.json)
+
+## From traces to a release decision
+
+```mermaid
+flowchart TD
+    A["Baseline traces"] --> C["Align by sample_id"]
+    B["Candidate traces"] --> C
+    C --> D["Deterministic checks"]
+    D --> E["Failure-stage localization"]
+    D --> F["Metric and slice deltas"]
+    E --> G["Auditable JSON + HTML"]
+    F --> G
+    G --> H{"Configured release gates"}
+    H -->|"All pass"| I["CI exit 0"]
+    H -->|"Regression detected"| J["CI exit 1"]
+```
+
+The comparison does not rerun traces. A malformed input, incompatible evaluator version, or adapter failure exits **2** instead of being misreported as a quality regression.
 
 ## Installation
 

@@ -11,6 +11,7 @@ def test_release_files_exist():
         "README.md", "README.zh-CN.md", "LICENSE", "pyproject.toml",
         "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md", "ROADMAP.md",
         "docs/architecture.md", "docs/evaluation.md", "docs/limitations.md",
+        "docs/assets/rag-regression-banner.png",
         "evals/sample_dataset.jsonl", "evals/DATA_LICENSE",
         ".github/workflows/ci.yml",
     ]
@@ -23,7 +24,9 @@ def test_markdown_local_links_resolve():
     for document in documents:
         text = document.read_text(encoding="utf-8")
         assert text.count("```") % 2 == 0, f"unclosed code fence: {document}"
-        for target in re.findall(r"\[[^]]*\]\(([^)]+)\)", text):
+        markdown_targets = re.findall(r"\[[^]]*\]\(([^)]+)\)", text)
+        html_targets = re.findall(r"(?:href|src)=\"([^\"]+)\"", text)
+        for target in [*markdown_targets, *html_targets]:
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             relative = target.split("#", 1)[0]

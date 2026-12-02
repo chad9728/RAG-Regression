@@ -1,10 +1,31 @@
-# RAG-Regression
-
-[English](README.md) · 中文
-
-**版本：v0.1.0**
+<div align="center">
+  <img src="docs/assets/rag-regression-banner.png" alt="RAG-Regression：采集轨迹、比较版本、决定发布" width="100%">
+  <br>
+  <h3>让 RAG 的每一次改动，都不再以牺牲旧用例为代价。</h3>
+  <p><strong>版本差异 → 故障定位 → CI 门禁</strong></p>
+  <p>
+    <a href="https://github.com/chad9728/RAG-Regression/actions/workflows/ci.yml"><img src="https://github.com/chad9728/RAG-Regression/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI 状态"></a>
+    <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981" alt="MIT 许可证"></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.1.0-8b5cf6" alt="版本 0.1.0"></a>
+  </p>
+  <p>
+    <a href="#快速开始">快速开始</a> ·
+    <a href="examples/reports/comparison/report.html">HTML 对比报告</a> ·
+    <a href="docs/evaluation.md">评测指南</a>
+  </p>
+  <p><a href="README.md"><strong>English</strong></a> · <strong>简体中文</strong></p>
+</div>
 
 RAG-Regression 用同一份数据集对齐两个 RAG 版本的逐条轨迹，回答三个问题：**哪些样本退化、失败发生在哪个阶段、这次变更是不是应该被 CI 拦截**。它输出可审计的 JSON/HTML 报告和明确的进程退出码。
+
+## 发布门禁，而不是又一张指标榜单
+
+| 🔎 对比版本 | 🧭 定位故障 | 🚦 阻断退化 |
+|---|---|---|
+| 按 `sample_id` 对齐基线与候选轨迹 | 区分检索、重排、生成、引用、拒答与格式失败 | 将绝对阈值、指标下降和新增失败转为 CI 退出码 |
+| **📊 分层分析** | **🧾 审计证据** | **🔌 灵活接入** |
+| 按问题类型、文档、难度和标签拆分结果 | 保留输入、检查、版本变化、来源信息和独立 HTML 报告 | 提供 CLI、Python API、回调与通用 HTTP 适配器 |
 
 它是版本差异、故障定位和 CI 门禁工具，**不是指标合集，也不是 RAG 聊天或编排框架**。确定性规则是判定主体；人工评审和用户提供的 LLM Judge 只作为附加审计信息，不覆盖规则结果。
 
@@ -40,6 +61,24 @@ RAG-Regression 用同一份数据集对齐两个 RAG 版本的逐条轨迹，回
 - [基线 HTML](examples/reports/baseline/report.html)
 - [候选 HTML](examples/reports/candidate/report.html)
 - [版本对比 HTML](examples/reports/comparison/report.html) · [对比 JSON](examples/reports/comparison/comparison.json)
+
+## 从轨迹到发布决策
+
+```mermaid
+flowchart TD
+    A["基线版本 traces"] --> C["按 sample_id 对齐"]
+    B["候选版本 traces"] --> C
+    C --> D["执行确定性检查"]
+    D --> E["定位首要失败阶段"]
+    D --> F["计算指标与分层差异"]
+    E --> G["生成可审计 JSON + HTML"]
+    F --> G
+    G --> H{"已配置的发布门禁"}
+    H -->|"全部通过"| I["CI 退出 0"]
+    H -->|"发现退化"| J["CI 退出 1"]
+```
+
+对比过程不会重新运行 traces。输入损坏、评测器版本不兼容或适配器失败会退出 **2**，不会被误报成质量退化。
 
 ## 安装
 
